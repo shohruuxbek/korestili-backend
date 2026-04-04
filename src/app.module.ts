@@ -19,11 +19,11 @@ import { AuthModule } from './auth/auth.module.js';
 @Module({
   imports: [
     TypeOrmModule.forRoot({
-      type: process.env.NODE_ENV === 'production' ? 'postgres' : 'sqlite',
-      url: process.env.DATABASE_URL,
+      type: process.env.NODE_ENV === 'production' ? 'postgres' : 'better-sqlite3',
       database: process.env.NODE_ENV !== 'production' ? 'oquv_markazi.db' : undefined,
+      url: process.env.NODE_ENV === 'production' ? process.env.DATABASE_URL : undefined,
       entities: [join(__dirname, '**', '*.entity{.ts,.js}')],
-      synchronize: true, // Production'da false qiling va migrations ishlating
+      synchronize: true, 
       logging: process.env.NODE_ENV === 'development',
     }),
     StudentsModule,
